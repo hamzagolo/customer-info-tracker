@@ -42,8 +42,10 @@ pool
     client.release();
   })
   .catch((error) => {
+    console.error("=================================");
     console.error("PostgreSQL connection failed:");
-    console.error(error.message);
+    console.error(error);
+    console.error("=================================");
   });
 
 /* =========================
@@ -79,7 +81,10 @@ app.get("/health", (req, res) => {
 ========================= */
 
 app.post("/submit", async (req, res) => {
-  console.log("Received form submission:", req.body);
+  console.log("=================================");
+  console.log("Received form submission:");
+  console.log(req.body);
+  console.log("=================================");
 
   const { "PHONE NUMBER": phoneNumber, EMAIL: email } = req.body;
 
@@ -116,15 +121,18 @@ app.post("/submit", async (req, res) => {
 
     const result = await pool.query(query, values);
 
-    console.log("Customer successfully stored:", result.rows[0]);
+    console.log("Customer successfully stored:");
+    console.log(result.rows[0]);
 
     res.status(200).json({
       success: true,
       message: "Customer info has been successfully stored. Thank you!",
     });
   } catch (error) {
-    console.error("Database error:");
+    console.error("=================================");
+    console.error("DATABASE ERROR:");
     console.error(error);
+    console.error("=================================");
 
     res.status(500).json({
       success: false,
