@@ -13,9 +13,15 @@ const PORT = process.env.PORT || 3000;
    POSTGRESQL CONNECTION
 ========================= */
 
+// Render uses DATABASE_URL.
+// Local development uses the PG_* variables from .env.
+
 const pool = process.env.DATABASE_URL
   ? new Pool({
       connectionString: process.env.DATABASE_URL,
+      ssl: {
+        rejectUnauthorized: false,
+      },
     })
   : new Pool({
       user: process.env.PG_USER,
